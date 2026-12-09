@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="aksi-bar">
+  <a class="btn" href="{{ url_for('kk_daftar') }}">🏠 Data Kartu Keluarga</a>
+  <a class="btn gray" href="{{ url_for('kk_tambah') }}">+ Tambah KK</a>
+  <a class="btn" href="{{ url_for('penduduk_daftar') }}">👥 Data Penduduk</a>
+</div>
+
+<div class="grid">
+  <div class="stat"><b>{{ total.kk }}</b>Total Kepala Keluarga</div>
+  <div class="stat"><b>{{ total.jiwa }}</b>Total Jiwa</div>
+  <div class="stat"><b>{{ total.laki }}</b>Laki-laki</div>
+  <div class="stat"><b>{{ total.perempuan }}</b>Perempuan</div>
+</div>
+
+<div class="card">
+  <h2>Data per Dusun</h2>
+  <p class="catatan">Data kependudukan bersifat rahasia dan hanya dapat dilihat oleh petugas yang sudah login.</p>
+  <div class="dusun-grid">
+    {% for x in dusun %}
+    <a class="dusun-card" href="{{ url_for('dusun_detail', id=x.id) }}">
+      <div class="dusun-head">
+        <span class="dusun-no">{{ loop.index }}</span>
+        <div>
+          <h3>{{ x.nama }}</h3>
+          <small>Kepala Dusun: {{ x.kepala_dusun or 'Belum diisi' }}</small>
+        </div>
+      </div>
+      <div class="dusun-angka">
+        <div><b>{{ x.jml_kk }}</b><small>KK</small></div>
+        <div><b>{{ x.jiwa }}</b><small>Jiwa</small></div>
+        <div><b>{{ x.laki }}</b><small>Laki-laki</small></div>
+        <div><b>{{ x.perempuan }}</b><small>Perempuan</small></div>
+      </div>
+      <span class="dusun-lihat">Lihat detail →</span>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

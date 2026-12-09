@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<form method="post">
+
+  <div class="card">
+    <h2>📊 Data Wilayah</h2>
+    <div class="form-dua">
+      <div><label>Luas Wilayah</label>
+        <input name="luas" value="{{ d.luas }}" placeholder="Contoh: 5,2 km²"></div>
+      <div><label>Jumlah Penduduk</label>
+        <input name="penduduk" value="{{ d.penduduk }}" placeholder="Contoh: 1.250 jiwa"></div>
+      <div><label>Jumlah Dusun</label>
+        <input name="dusun" value="{{ d.dusun }}" placeholder="Contoh: 5 dusun"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📖 Tentang Desa</h2>
+    <label>Sejarah / Gambaran Singkat Desa</label>
+    <textarea name="sejarah" rows="6">{{ d.sejarah }}</textarea>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Visi dan Misi</h2>
+    <label>Visi</label>
+    <textarea name="visi" rows="3">{{ d.visi }}</textarea>
+    <label>Misi <small>(tulis satu poin per baris)</small></label>
+    <textarea name="misi" rows="6">{{ d.misi_teks }}</textarea>
+  </div>
+
+  <div class="card">
+    <h2>📞 Kontak</h2>
+    <div class="form-dua">
+      <div><label>Alamat Kantor Desa</label>
+        <input name="alamat" value="{{ d.alamat }}"></div>
+      <div><label>Telepon</label>
+        <input name="telepon" value="{{ d.telepon }}"></div>
+      <div><label>Email</label>
+        <input name="email" value="{{ d.email }}"></div>
+      <div><label>Jam Pelayanan</label>
+        <input name="jam_kerja" value="{{ d.jam_kerja }}"></div>
+    </div>
+  </div>
+
+  <button class="btn">💾 Simpan Perubahan</button>
+  <a class="btn gray" href="{{ url_for('beranda') }}" target="_blank">👁️ Lihat di Beranda</a>
+</form>
+
+{% endblock %}

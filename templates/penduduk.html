@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>Cari Penduduk</h2>
+  <form class="filter filter4" method="get">
+    <div><label>NIK / Nama</label>
+      <input name="q" value="{{ q }}" placeholder="Ketik NIK atau nama..."></div>
+    <div><label>Dusun</label>
+      <select name="dusun"><option value="">Semua</option>
+        {% for d in dusun %}<option value="{{ d.id }}" {{ 'selected' if d.id|string == dus }}>{{ d.nama }}</option>{% endfor %}
+      </select></div>
+    <div><label>Jenis Kelamin</label>
+      <select name="jk"><option value="">Semua</option>
+        <option value="L" {{ 'selected' if jk == 'L' }}>Laki-laki</option>
+        <option value="P" {{ 'selected' if jk == 'P' }}>Perempuan</option></select></div>
+    <div><label>Status</label>
+      <select name="status"><option value="">Semua</option>
+        {% for s in opsi.status %}<option {{ 'selected' if st == s }}>{{ s }}</option>{% endfor %}
+      </select></div>
+    <button class="btn">Cari</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="aksi-bar">
+    <a class="btn" href="{{ url_for('penduduk_tambah') }}">+ Tambah Penduduk</a>
+    <a class="btn gray" href="{{ url_for('kependudukan') }}">← Data Dusun</a>
+  </div>
+  <p class="catatan">Menampilkan {{ data|length }} data (maksimal 500). Hanya penduduk berstatus <b>Tetap</b> yang dihitung sebagai jiwa.</p>
+  <div style="overflow-x:auto">
+  <table>
+    <tr><th>No</th><th>NIK</th><th>Nama</th><th>JK</th><th>Status perkawinan</th><th>Pekerjaan</th><th>Dusun</th><th>Status</th><th>Aksi</th></tr>
+    {% for p in data %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ p.nik }}</td>
+      <td>{{ p.nama }}</td>
+      <td>{{ p.jenis_kelamin }}</td>
+      <td>{{ p.status_kawin or '-' }}</td>
+      <td>{{ p.pekerjaan or '-' }}</td>
+      <td><span class="tag">{{ p.dusun }}</span></td>
+      <td><span class="tag">{{ p.status }}</span></td>
+      <td>
+        <a class="btn sm" href="{{ url_for('penduduk_ubah', id=p.id) }}">Ubah</a>
+        <form class="inline" method="post" action="{{ url_for('penduduk_hapus', id=p.id) }}"
+              onsubmit="return confirm('Hapus data penduduk ini?')">
+          <button class="btn sm red">Hapus</button></form>
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="9">Tidak ada data penduduk ditemukan.</td></tr>{% endfor %}
+  </table>
+  </div>
+</div>
+
+{% endblock %}

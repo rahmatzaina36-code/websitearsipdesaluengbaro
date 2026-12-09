@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{{ mode }} Arsip</h2>
+  <form method="post" enctype="multipart/form-data">
+    <label>Nomor Surat / Dokumen</label>
+    <input name="nomor" value="{{ a.nomor or '' }}" required>
+    <label>Judul / Perihal</label>
+    <input name="judul" value="{{ a.judul or '' }}" required>
+    <label>Jenis Dokumen</label>
+    <select name="jenis" required>
+      {% for j in jenis_list %}<option {{ 'selected' if a.jenis == j }}>{{ j }}</option>{% endfor %}
+    </select>
+    <label>Kategori</label>
+    <select name="kategori_id">
+      <option value="">- Tanpa kategori -</option>
+      {% for k in kategori %}<option value="{{ k.id }}" {{ 'selected' if a.kategori_id == k.id }}>{{ k.nama }}</option>{% endfor %}
+    </select>
+    <label>Tanggal</label>
+    <input type="date" name="tanggal" value="{{ a.tanggal or '' }}" required>
+    <label>Keterangan</label>
+    <textarea name="keterangan" rows="3">{{ a.keterangan or '' }}</textarea>
+    <label>File (pdf, doc, docx, xls, xlsx, jpg, png — maks 20 MB)</label>
+    <input type="file" name="file">
+    {% if a.nama_asli %}<small>File saat ini: {{ a.nama_asli }} (kosongkan jika tidak diganti)</small>{% endif %}
+    <br><br>
+    <button class="btn">Simpan</button>
+    <a class="btn gray" href="{{ url_for('arsip') }}">Batal</a>
+  </form>
+</div>
+{% endblock %}

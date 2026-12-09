@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Informasi Resmi Desa</h2>
+  <p>Informasi di sini tampil di bagian <b>Informasi Resmi Desa</b> pada halaman Beranda (6 terbaru yang berstatus "Tampil").</p>
+  <a class="btn" href="{{ url_for('informasi_tambah') }}">+ Tambah Informasi</a>
+  <a class="btn gray" href="{{ url_for('beranda') }}#informasi">Lihat di Beranda</a>
+</div>
+<div class="card">
+  <table>
+    <tr><th>No</th><th>Gambar</th><th>Judul</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr>
+    {% for i in data %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{% if i.gambar %}<img src="{{ url_for('informasi_gambar', id=i.id) }}" alt="" style="width:80px;height:56px;object-fit:cover;border-radius:8px">{% else %}-{% endif %}</td>
+      <td>{{ i.judul }}</td>
+      <td>{{ i.tanggal|tgl_id }}</td>
+      <td>{{ 'Tampil' if i.tampil else 'Disembunyikan' }}</td>
+      <td>
+        <a class="btn sm gray" href="{{ url_for('informasi_detail', id=i.id) }}">Lihat</a>
+        <a class="btn sm" href="{{ url_for('informasi_ubah', id=i.id) }}">Ubah</a>
+        <form class="inline" method="post" action="{{ url_for('informasi_hapus', id=i.id) }}"
+              onsubmit="return confirm('Hapus informasi ini?')">
+          <button class="btn sm red">Hapus</button></form>
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="6">Belum ada informasi. Klik "+ Tambah Informasi".</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

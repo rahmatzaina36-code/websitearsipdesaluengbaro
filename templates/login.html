@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card login">
+  <div class="logo">🏛️</div>
+  <h2>Arsip Digital Desa</h2>
+  <p>Kantor Desa Lueng Baro, Kabupaten Nagan Raya</p>
+  <form method="post">
+    <label>Username</label>
+    <input name="username" placeholder="Masukkan username" required autofocus>
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Masukkan password" required>
+    <br><br>
+    <button class="btn">Masuk</button>
+    <p style="text-align:center;margin-top:14px"><a href="{{ url_for('beranda') }}" style="color:#15803d;font-size:14px">← Kembali ke Beranda</a></p>
+  </form>
+</div>
+{% endblock %}

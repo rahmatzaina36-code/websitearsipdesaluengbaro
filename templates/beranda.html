@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ d.nama }} - Website Resmi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='beranda.css') }}">
+</head>
+<body class="beranda">
+
+<!-- ================= HEADER ================= -->
+<header id="top-nav" class="topnav">
+  <a href="#top" class="logo">
+    <span class="logo-ico">🏛️</span>
+    <span><b>{{ d.nama|upper }}</b><small>{{ d.kabupaten }}</small></span>
+  </a>
+
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+
+  <nav class="menu" id="menu">
+    <a href="#top" class="aktif">Beranda</a>
+    <a href="#profil">Profil ▾</a>
+    <a href="#layanan">Layanan ▾</a>
+    <a href="#informasi">Informasi ▾</a>
+    <a href="#kontak">Kontak</a>  
+    {% if session.uid %}
+      <a href="{{ url_for('dashboard') }}" class="pill">Dashboard</a>
+    {% else %}
+      <a href="{{ url_for('login') }}" class="pill">Masuk</a>
+    {% endif %}
+  </nav>
+
+  <div class="kanan">
+    <div class="waktu"><span id="tgl">-</span><b id="jam">--:--:--</b></div>
+        {% if session.uid %}
+    <form class="cari" action="{{ url_for('arsip') }}" method="get">
+      <input name="q" placeholder="Cari arsip...">
+      <button aria-label="Cari">🔍</button>
+    </form>
+    {% endif %}
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-isi">
+    <span class="badge">PORTAL RESMI PEMERINTAH GAMPONG</span>
+    <h1>SELAMAT DATANG DI<br>WEBSITE RESMI<br><em>{{ d.nama|upper }}</em></h1>
+
+    <div class="tagline">
+      <span class="garis"></span>
+      <div class="slides">
+        <p class="slide on">Membangun Desa, Memajukan Negeri</p>
+        <p class="slide">Arsip Tertata, Pelayanan Lebih Cepat</p>
+        <p class="slide">Transparan, Terpercaya, Untuk Masyarakat</p>
+      </div>
+    </div>
+
+    <div class="tombol">
+      <a href="#profil" class="btn-merah">Jelajahi Wilayah →</a>
+      <a href="#layanan" class="btn-putih">📄 Layanan Masyarakat</a>
+    </div>
+  </div>
+
+  <div class="kartu-pengunjung">
+    <span class="ico">👥</span>
+    <div><small>Pengunjung Hari Ini</small><b>{{ pengunjung }}</b> Pengunjung</div>
+  </div>
+
+  <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+
+  <a href="#kontak" class="kartu-aduan">
+    <span class="ico">🖥️</span>
+    <div><b>Layanan Pengaduan</b><small>Sampaikan aspirasi dan keluhan Anda.</small><span>Buat Laporan →</span></div>
+  </a>
+
+  <svg class="gelombang" viewBox="0 0 1440 140" preserveAspectRatio="none">
+    <path d="M0,70 C240,130 480,20 760,60 C1040,100 1240,30 1440,70 L1440,140 L0,140 Z" fill="rgba(16,120,70,.55)"/>
+    <path d="M0,100 C300,50 560,140 860,100 C1120,65 1290,110 1440,90 L1440,140 L0,140 Z" fill="#ffffff"/>
+  </svg>
+</section>
+
+<!-- ================= PROFIL ================= -->
+<section class="sec" id="profil">
+  <div class="wrap">
+    <span class="label">PROFIL DESA</span>
+    <h2>Mengenal {{ d.nama }}</h2>
+    <div class="dua">
+      <div>
+        <p class="isi">{{ d.sejarah }}</p>
+        <div class="fakta">
+          <div><b>{{ d.luas }}</b><small>Luas Wilayah</small></div>
+          <div><b>{{ d.penduduk }}</b><small>Jumlah Penduduk</small></div>
+          <div><b>{{ d.dusun }}</b><small>Jumlah Dusun</small></div>
+        </div>
+      </div>
+      <div class="foto-wilayah">
+        <img src="{{ url_for('static', filename='img/hero.jpg') }}"
+             alt="Foto wilayah Desa Lueng Baro"
+             style="display:block;width:100%;height:340px;object-fit:cover;object-position:center 60%;border-radius:20px;box-shadow:0 14px 34px rgba(11,93,59,.3)">
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= LAYANAN ================= -->
+<section class="sec abu" id="layanan">
+  <div class="wrap">
+    <span class="label">LAYANAN</span>
+    <h2>Layanan Masyarakat &amp; Arsip Digital</h2>
+    <div class="kartu-grid">
+      <a class="kartu" href="{{ url_for('arsip', jenis='Surat Masuk') }}">
+        <span>📥</span><h4>Surat Masuk</h4><p>Pencatatan dan penyimpanan surat yang diterima kantor desa.</p></a>
+      <a class="kartu" href="{{ url_for('arsip', jenis='Surat Keluar') }}">
+        <span>📤</span><h4>Surat Keluar</h4><p>Arsip surat resmi yang diterbitkan oleh pemerintah desa.</p></a>
+      <a class="kartu" href="{{ url_for('arsip', jenis='Dokumen Administrasi') }}">
+        <span>🗂️</span><h4>Dokumen Administrasi</h4><p>Berkas administrasi desa yang tersimpan rapi dan mudah dicari.</p></a>
+      <a class="kartu" href="#kontak">
+        <span>📢</span><h4>Pengaduan</h4><p>Sampaikan aspirasi dan keluhan Anda kepada pemerintah desa.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INFORMASI ================= -->
+<section class="sec" id="informasi">
+  <div class="wrap">
+       <span class="label">INFORMASI RESMI</span>
+        <span class="label">INFORMASI RESMI</span>
+    <h2>Informasi Resmi Desa</h2>
+    {% if informasi %}
+    <div class="info-grid">
+      {% for i in informasi %}
+      <a class="info-card" href="{{ url_for('informasi_detail', id=i.id) }}">
+        {% if i.gambar %}
+          <img src="{{ url_for('informasi_gambar', id=i.id) }}" alt="{{ i.judul }}" loading="lazy">
+        {% else %}
+          <div class="info-noimg">📰</div>
+        {% endif %}
+        <div class="info-isi">
+          <small>{{ i.tanggal|tgl_id }}</small>
+          <h4>{{ i.judul }}</h4>
+          <p>{{ (i.isi or '')|truncate(130) }}</p>
+          <span class="info-baca">Baca selengkapnya →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="info-kosong">Belum ada informasi resmi. Tambahkan melalui menu Informasi di Dashboard.</p>
+    {% endif %}
+    {% if session.uid %}
+    <a class="info-kelola" href="{{ url_for('informasi_daftar') }}">Kelola Informasi</a>
+    {% endif %}
+    <h2>Informasi Desa</h2>
+    <div class="stat-grid">
+      <div class="stat-b"><b>{{ total_arsip }}</b><small>Total Arsip Digital</small></div>
+      <div class="stat-b"><b>{{ pengunjung }}</b><small>Pengunjung Hari Ini</small></div>
+      <div class="stat-b"><b>24 Jam</b><small>Akses Arsip Terpusat</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KONTAK ================= -->
+<section class="sec abu" id="kontak">
+  <div class="wrap">
+    <span class="label">KONTAK</span>
+    <h2>Hubungi Kami</h2>
+    <div class="kontak-grid">
+      <div class="kontak-item"><span>📍</span><div><b>Alamat</b><p>{{ d.alamat }}</p></div></div>
+      <div class="kontak-item"><span>📞</span><div><b>Telepon</b><p>{{ d.telepon }}</p></div></div>
+      <div class="kontak-item"><span>✉️</span><div><b>Email</b><p>{{ d.email }}</p></div></div>
+      <div class="kontak-item"><span>🕗</span><div><b>Jam Pelayanan</b><p>{{ d.jam_kerja }}</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© <span id="tahun"></span> Pemerintah {{ d.nama }}, {{ d.kabupaten }}, {{ d.provinsi }}. Hak cipta dilindungi.</p>
+</footer>
+
+<script>
+// Jam & tanggal (WIB)
+function tick(){
+  const n = new Date();
+  document.getElementById('tgl').textContent =
+    n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'});
+  document.getElementById('jam').textContent =
+    n.toLocaleTimeString('id-ID',{hour12:false,timeZone:'Asia/Jakarta'}).replace(/\./g,':') + ' WIB';
+}
+tick(); setInterval(tick,1000);
+document.getElementById('tahun').textContent = new Date().getFullYear();
+
+// Header jadi solid saat di-scroll
+const nav = document.getElementById('top-nav');
+addEventListener('scroll',()=> nav.classList.toggle('solid', scrollY > 60));
+
+// Menu HP
+document.getElementById('burger').onclick = ()=> document.getElementById('menu').classList.toggle('buka');
+document.querySelectorAll('#menu a').forEach(a=> a.onclick = ()=> document.getElementById('menu').classList.remove('buka'));
+
+// Slide tagline + titik indikator
+const slides = document.querySelectorAll('.slide'), dots = document.querySelectorAll('#dots i');
+let idx = 0;
+function pindah(i){
+  slides[idx].classList.remove('on'); dots[idx].classList.remove('on');
+  idx = i; slides[idx].classList.add('on'); dots[idx].classList.add('on');
+}
+dots.forEach((d,i)=> d.onclick = ()=> pindah(i));
+setInterval(()=> pindah((idx+1)%slides.length), 4500);
+</script>
+</body>
+</html>

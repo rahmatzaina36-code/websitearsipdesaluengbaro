@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Tambah Pengguna</h2>
+  <form method="post" style="max-width:520px">
+    <label>Nama Lengkap</label><input name="nama" required>
+    <label>Username</label><input name="username" required>
+    <label>Password</label><input type="password" name="password" minlength="6" required>
+    <br><br><button class="btn">Simpan</button>
+  </form>
+</div>
+<div class="card">
+  <h2>Daftar Pengguna</h2>
+  <div style="overflow-x:auto">
+  <table>
+    <tr><th>Nama</th><th>Username</th><th>Aksi</th></tr>
+    {% for u in data %}
+    <tr><td>{{ u.nama }}</td><td>{{ u.username }}</td>
+      <td>
+        <form class="inline" method="post" action="{{ url_for('users_password', id=u.id) }}">
+          <input type="password" name="password" placeholder="Password baru" style="width:150px;display:inline" required>
+          <button class="btn sm gray">Ganti</button></form>
+        <form class="inline" method="post" action="{{ url_for('users_hapus', id=u.id) }}"
+              onsubmit="return confirm('Hapus pengguna ini?')">
+          <button class="btn sm red">Hapus</button></form>
+      </td></tr>
+    {% endfor %}
+  </table>
+  </div>
+</div>
+{% endblock %}

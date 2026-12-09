@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Kategori Arsip</h2>
+  <form method="post" style="display:flex;gap:10px">
+    <input name="nama" placeholder="Nama kategori baru" required>
+    <button class="btn">Tambah</button>
+  </form>
+</div>
+<div class="card">
+  <table>
+    <tr><th>Kategori</th><th>Jumlah Arsip</th><th>Aksi</th></tr>
+    {% for k in data %}
+    <tr><td>{{ k.nama }}</td><td>{{ k.jumlah }}</td>
+      <td><form class="inline" method="post" action="{{ url_for('kategori_hapus', id=k.id) }}"
+                onsubmit="return confirm('Hapus kategori ini?')">
+        <button class="btn sm red">Hapus</button></form></td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

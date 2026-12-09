@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>Cari Kartu Keluarga</h2>
+  <form class="filter filter2" method="get">
+    <div><label>No. KK / Nama Kepala Keluarga</label>
+      <input name="q" value="{{ q }}" placeholder="Ketik no. KK atau nama..."></div>
+    <div><label>Dusun</label>
+      <select name="dusun"><option value="">Semua Dusun</option>
+        {% for d in dusun %}<option value="{{ d.id }}" {{ 'selected' if d.id|string == dus }}>{{ d.nama }}</option>{% endfor %}
+      </select></div>
+    <button class="btn">Cari</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="aksi-bar">
+    <a class="btn" href="{{ url_for('kk_tambah') }}">+ Tambah KK</a>
+    <a class="btn gray" href="{{ url_for('kependudukan') }}">← Data Dusun</a>
+  </div>
+  <div style="overflow-x:auto">
+  <table>
+    <tr><th>No</th><th>No. KK</th><th>Kepala Keluarga</th><th>Dusun</th><th>Anggota</th><th>Foto KK</th><th>Aksi</th></tr>
+    {% for k in data %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ k.no_kk }}</td>
+      <td>{{ k.kepala_keluarga }}</td>
+      <td><span class="tag">{{ k.dusun }}</span></td>
+      <td>{{ k.anggota }} jiwa</td>
+      <td>{% if k.foto_kk %}<a class="btn sm gray" href="{{ url_for('kk_foto', id=k.id) }}" target="_blank">📷 Lihat</a>{% else %}-{% endif %}</td>
+      <td>
+        <a class="btn sm gray" href="{{ url_for('kk_detail', id=k.id) }}">Detail</a>
+        <a class="btn sm" href="{{ url_for('kk_ubah', id=k.id) }}">Ubah</a>
+        {% if true %}
+        <form class="inline" method="post" action="{{ url_for('kk_hapus', id=k.id) }}"
+              onsubmit="return confirm('Hapus KK ini?')">
+          <button class="btn sm red">Hapus</button></form>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="7">Tidak ada data KK ditemukan.</td></tr>{% endfor %}
+  </table>
+  </div>
+</div>
+
+{% endblock %}

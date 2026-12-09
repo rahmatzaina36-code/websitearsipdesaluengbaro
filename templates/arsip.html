@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Daftar Arsip</h2>
+  <form class="filter" method="get">
+    <div><label>Cari (nomor / judul / keterangan)</label>
+      <input name="q" value="{{ q }}" placeholder="Kata kunci..."></div>
+    <div><label>Jenis</label>
+      <select name="jenis"><option value="">Semua</option>
+        {% for j in jenis_list %}<option {{ 'selected' if j == jenis }}>{{ j }}</option>{% endfor %}
+      </select></div>
+    <div><label>Kategori</label>
+      <select name="kategori"><option value="">Semua</option>
+        {% for k in kategori %}<option value="{{ k.id }}" {{ 'selected' if k.id|string == kat }}>{{ k.nama }}</option>{% endfor %}
+      </select></div>
+    <button class="btn">Cari</button>
+  </form>
+</div>
+
+<div class="card">
+  <a class="btn" href="{{ url_for('arsip_tambah') }}">+ Tambah Arsip</a><br><br>
+  <div style="overflow-x:auto">
+  <table>
+    <tr><th>Nomor</th><th>Judul</th><th>Jenis</th><th>Kategori</th><th>Tanggal</th><th>Berkas</th><th>Aksi</th></tr>
+    {% for a in data %}
+    <tr>
+      <td>{{ a.nomor }}</td>
+      <td>{{ a.judul }}<br><small>{{ a.keterangan or '' }}</small></td>
+      <td>{{ a.jenis }}</td>
+      <td><span class="tag">{{ a.kategori or '-' }}</span></td>
+      <td>{{ a.tanggal }}</td>
+      <td>{% if a.nama_file %}<a class="btn sm gray" href="{{ url_for('arsip_unduh', id=a.id) }}">Unduh</a>{% else %}-{% endif %}</td>
+      <td>
+        <a class="btn sm" href="{{ url_for('arsip_ubah', id=a.id) }}">Ubah</a>
+        {% if true %}
+        <form class="inline" method="post" action="{{ url_for('arsip_hapus', id=a.id) }}"
+              onsubmit="return confirm('Hapus arsip ini?')">
+          <button class="btn sm red">Hapus</button></form>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="7">Tidak ada arsip ditemukan.</td></tr>{% endfor %}
+  </table>
+  </div>
+</div>
+{% endblock %}

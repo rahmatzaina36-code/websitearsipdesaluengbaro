@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="grid">
+  <div class="stat"><b>{{ total }}</b>Total Arsip</div>
+  {% for j, c in per_jenis.items() %}
+  <div class="stat"><b>{{ c }}</b>{{ j }}</div>
+  {% endfor %}
+</div>
+<br>
+<div class="card">
+  <h2>Arsip Terbaru</h2>
+  <table>
+    <tr><th>Nomor</th><th>Judul</th><th>Jenis</th><th>Tanggal</th></tr>
+    {% for a in terbaru %}
+    <tr><td>{{ a.nomor }}</td><td>{{ a.judul }}</td><td>{{ a.jenis }}</td><td>{{ a.tanggal }}</td></tr>
+    {% else %}<tr><td colspan="4">Belum ada arsip.</td></tr>{% endfor %}
+  </table>
+  <br><a class="btn" href="{{ url_for('arsip_tambah') }}">+ Tambah Arsip</a>
+</div>
+<div class="card">
+  <h2>📰 Informasi Resmi Desa</h2>
+  <p>Tambah, ubah, atau hapus pengumuman dan informasi resmi (lengkap dengan gambar) yang tampil di halaman Beranda.</p>
+  <a class="btn" href="{{ url_for('informasi_tambah') }}">+ Tambah Informasi</a>
+  <a class="btn gray" href="{{ url_for('informasi_daftar') }}">Kelola Informasi</a>
+</div>
+<div class="card">
+  <h2>✏️ Profil Desa</h2>
+  <p>Ubah visi, misi, luas wilayah, jumlah penduduk, dan kontak yang tampil di halaman Beranda.</p>
+  <a class="btn" href="{{ url_for('profil') }}">Edit Profil Desa</a>
+</div>
+{% endblock %}

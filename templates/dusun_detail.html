@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>🏘️ {{ d.nama }}</h2>
+  <p>Kepala Dusun: <b>{{ d.kepala_dusun or 'Belum diisi' }}</b></p>
+
+  <form method="post" action="{{ url_for('dusun_ubah', id=d.id) }}" class="form-baris">
+    <div>
+      <label>Nama Dusun</label>
+      <input name="nama" value="{{ d.nama }}" required>
+    </div>
+    <div>
+      <label>Kepala Dusun</label>
+      <input name="kepala_dusun" value="{{ d.kepala_dusun or '' }}" placeholder="Nama kepala dusun">
+    </div>
+    <button class="btn">Simpan</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Daftar Kartu Keluarga ({{ daftar_kk|length }})</h2>
+  <div class="aksi-bar">
+    <a class="btn" href="{{ url_for('kk_tambah', dusun=d.id) }}">+ Tambah KK di {{ d.nama }}</a>
+  </div>
+  <div style="overflow-x:auto">
+  <table>
+    <tr><th>No</th><th>No. KK</th><th>Kepala Keluarga</th><th>Anggota</th><th>Foto KK</th><th>Aksi</th></tr>
+    {% for k in daftar_kk %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ k.no_kk }}</td>
+      <td>{{ k.kepala_keluarga }}</td>
+      <td>{{ k.anggota }} jiwa</td>
+      <td>{% if k.foto_kk %}<a class="btn sm gray" href="{{ url_for('kk_foto', id=k.id) }}" target="_blank">📷 Lihat</a>{% else %}-{% endif %}</td>
+      <td><a class="btn sm gray" href="{{ url_for('kk_detail', id=k.id) }}">Detail</a>
+          <a class="btn sm" href="{{ url_for('penduduk_tambah', kk=k.id) }}">+ Anggota</a></td>
+    </tr>
+    {% else %}<tr><td colspan="6">Belum ada data KK di dusun ini.</td></tr>{% endfor %}
+  </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Daftar Penduduk ({{ warga|length }})</h2>
+  <div style="overflow-x:auto">
+  <table>
+    <tr><th>No</th><th>NIK</th><th>Nama</th><th>JK</th><th>Tgl Lahir</th><th>Pekerjaan</th><th>Status</th><th>Aksi</th></tr>
+    {% for w in warga %}
+    <tr>
+      <td>{{ loop.index }}</td><td>{{ w.nik }}</td><td>{{ w.nama }}</td>
+      <td>{{ w.jenis_kelamin }}</td><td>{{ w.tanggal_lahir or '-' }}</td>
+      <td>{{ w.pekerjaan or '-' }}</td><td><span class="tag">{{ w.status }}</span></td>
+      <td><a class="btn sm" href="{{ url_for('penduduk_ubah', id=w.id) }}">Ubah</a></td>
+    </tr>
+    {% else %}<tr><td colspan="8">Belum ada data penduduk di dusun ini.</td></tr>{% endfor %}
+  </table>
+  </div>
+  <br><a class="btn gray" href="{{ url_for('kependudukan') }}">← Kembali ke Data Dusun</a>
+</div>
+
+{% endblock %}

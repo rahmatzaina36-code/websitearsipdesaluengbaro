@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{{ mode }} Informasi Resmi</h2>
+  <form method="post" enctype="multipart/form-data" style="max-width:760px">
+    <label>Judul</label>
+    <input name="judul" value="{{ i.judul or '' }}" maxlength="200" required placeholder="Contoh: Pengumuman Gotong Royong Dusun Indra Puri">
+
+    <label>Tanggal</label>
+    <input type="date" name="tanggal" value="{{ i.tanggal or '' }}" required>
+
+    <label>Isi Informasi</label>
+    <textarea name="isi" rows="9" placeholder="Tulis isi informasi atau pengumuman di sini...">{{ i.isi or '' }}</textarea>
+
+    <label>Gambar (JPG, PNG, atau WEBP) - boleh dikosongkan</label>
+    <input type="file" name="gambar" accept=".jpg,.jpeg,.png,.webp">
+    {% if i.gambar and i.id %}
+      <small>Gambar saat ini (kosongkan jika tidak diganti):</small><br>
+      <img src="{{ url_for('informasi_gambar', id=i.id) }}" alt="" style="max-width:260px;border-radius:12px;margin:8px 0">
+      <label style="font-weight:500"><input type="checkbox" name="hapus_gambar" value="1" style="width:auto"> Hapus gambar ini</label>
+    {% endif %}
+
+    <label style="font-weight:500;margin-top:14px"><input type="checkbox" name="tampil" value="1" style="width:auto" {{ 'checked' if i.tampil is none or i.tampil|int else '' }}> Tampilkan di Beranda</label>
+
+    <br>
+    <button class="btn">Simpan</button>
+    <a class="btn gray" href="{{ url_for('informasi_daftar') }}">Batal</a>
+  </form>
+</div>
+{% endblock %}

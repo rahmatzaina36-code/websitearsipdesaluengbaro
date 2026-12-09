@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{{ mode }} Kartu Keluarga</h2>
+  <form method="post" enctype="multipart/form-data" style="max-width:640px">
+    <label>Nomor KK (16 digit)</label>
+    <input name="no_kk" value="{{ k.no_kk or '' }}" maxlength="16" minlength="16"
+           pattern="[0-9]{16}" inputmode="numeric" placeholder="Contoh: 1109010101010001" required>
+
+    <label>Nama Kepala Keluarga</label>
+    <input name="kepala_keluarga" value="{{ k.kepala_keluarga or '' }}" required>
+
+    <label>Dusun</label>
+    <select name="dusun_id" required>
+      <option value="">- Pilih dusun -</option>
+      {% for d in dusun %}
+      <option value="{{ d.id }}" {{ 'selected' if k.dusun_id|string == d.id|string }}>{{ d.nama }}</option>
+      {% endfor %}
+    </select>
+
+    <label>Foto / Scan Kartu Keluarga (JPG, PNG, atau PDF)</label>
+    <input type="file" name="foto" accept=".jpg,.jpeg,.png,.pdf">
+    {% if k.foto_asli %}
+      <small>Foto saat ini: <a href="{{ url_for('kk_foto', id=k.id) }}" target="_blank">{{ k.foto_asli }}</a>
+      (kosongkan jika tidak diganti)</small>
+      <label style="font-weight:500"><input type="checkbox" name="hapus_foto" value="1" style="width:auto"> Hapus foto ini</label>
+    {% endif %}
+
+    <br><br>
+    <button class="btn">Simpan</button>
+    <a class="btn gray" href="{{ url_for('kk_daftar') }}">Batal</a>
+  </form>
+</div>
+{% endblock %}

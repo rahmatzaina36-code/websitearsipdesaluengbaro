@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% macro pilih(nama, daftar, nilai) %}
+<select name="{{ nama }}">
+  <option value="">- Pilih -</option>
+  {% for o in daftar %}<option {{ 'selected' if nilai == o }}>{{ o }}</option>{% endfor %}
+</select>
+{% endmacro %}
+
+<form method="post">
+
+  <div class="card">
+    <h2>{{ mode }} Data Penduduk</h2>
+    <div class="form-dua">
+      <div><label>NIK (16 digit)</label>
+        <input name="nik" value="{{ p.nik or '' }}" maxlength="16" minlength="16"
+               pattern="[0-9]{16}" inputmode="numeric" placeholder="16 digit angka" required></div>
+      <div><label>Nama Lengkap</label>
+        <input name="nama" value="{{ p.nama or '' }}" required></div>
+      <div><label>Jenis Kelamin</label>
+        <select name="jenis_kelamin" required>
+          <option value="">- Pilih -</option>
+          <option value="L" {{ 'selected' if p.jenis_kelamin == 'L' }}>Laki-laki</option>
+          <option value="P" {{ 'selected' if p.jenis_kelamin == 'P' }}>Perempuan</option>
+        </select></div>
+      <div><label>Tempat Lahir</label>
+        <input name="tempat_lahir" value="{{ p.tempat_lahir or '' }}"></div>
+      <div><label>Tanggal Lahir</label>
+        <input type="date" name="tanggal_lahir" value="{{ p.tanggal_lahir or '' }}"></div>
+      <div><label>Agama</label>{{ pilih('agama', opsi.agama, p.agama) }}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Pendidikan, Pekerjaan, dan Status</h2>
+    <div class="form-dua">
+      <div><label>Pendidikan</label>{{ pilih('pendidikan', opsi.pendidikan, p.pendidikan) }}</div>
+      <div><label>Pekerjaan</label>
+        <input name="pekerjaan" value="{{ p.pekerjaan or '' }}" placeholder="Contoh: Petani, Guru, Pelajar"></div>
+      <div><label>Status Perkawinan</label>{{ pilih('status_kawin', opsi.status_kawin, p.status_kawin) }}</div>
+      <div><label>Status Kependudukan</label>
+        <select name="status">
+          {% for s in opsi.status %}<option {{ 'selected' if (p.status or 'Tetap') == s }}>{{ s }}</option>{% endfor %}
+        </select></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Dusun dan Kartu Keluarga</h2>
+    <div class="form-dua">
+      <div><label>Dusun</label>
+        <select id="pilih-dusun">
+          <option value="">- Semua dusun -</option>
+          {% for d in dusun %}<option>{{ d.nama }}</option>{% endfor %}
+        </select>
+        <small>Pilih dusun dulu supaya daftar KK lebih pendek.</small></div>
+      <div><label>Kartu Keluarga</label>
+        <select name="kk_id" id="pilih-kk" required>
+          <option value="">- Pilih KK -</option>
+          {% for k in daftar_kk %}
+          <option value="{{ k.id }}" data-dusun="{{ k.dusun }}" {{ 'selected' if p.kk_id|string == k.id|string }}>{{ k.no_kk }} - {{ k.kepala_keluarga }} ({{ k.dusun }})</option>
+          {% endfor %}
+        </select>
+        <small>Dusun penduduk otomatis mengikuti dusun KK. KK belum ada?
+          <a href="{{ url_for('kk_tambah') }}">Tambah KK dulu</a>.</small></div>
+      <div><label>Hubungan dalam Keluarga</label>{{ pilih('hubungan_keluarga', opsi.hubungan, p.hubungan_keluarga) }}</div>
+    </div>
+  </div>
+
+  <button class="btn">Simpan</button>
+  <a class="btn gray" href="{{ url_for('penduduk_daftar') }}">Batal</a>
+</form>
+
+<script>
+(function () {
+  const dusun = document.getElementById('pilih-dusun');
+  const kk = document.getElementById('pilih-kk');
+  // simpan semua pilihan KK, lalu saring sesuai dusun
+  const semua = Array.from(kk.querySelectorAll('option[data-dusun]'))
+                     .map(o => ({value: o.value, teks: o.textContent, dusun: o.dataset.dusun}));
+  function isi() {
+    const dipilih = kk.value;
+    kk.querySelectorAll('option[data-dusun]').forEach(o => o.remove());
+    const hasil = semua.filter(x => !dusun.value || x.dusun === dusun.value);
+    kk.querySelector('option[value=""]').textContent =
+      hasil.length ? '- Pilih KK -' : '- Belum ada KK di dusun ini -';
+    hasil.forEach(x => {
+      const o = document.createElement('option');
+      o.value = x.value; o.textContent = x.teks; o.dataset.dusun = x.dusun;
+      if (x.value === dipilih) o.selected = true;
+      kk.appendChild(o);
+    });
+  }
+  // saat ubah data: dusun otomatis terisi sesuai KK yang sudah dipilih
+  const awal = semua.find(x => x.value === kk.value);
+  if (awal) dusun.value = awal.dusun;
+  isi();
+  dusun.addEventListener('change', isi);
+})();
+</script>
+
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:860px">
+  <small>{{ i.tanggal|tgl_id }}{% if not i.tampil %} - <b>Disembunyikan dari Beranda</b>{% endif %}</small>
+  <h2>{{ i.judul }}</h2>
+  {% if i.gambar %}
+    <img src="{{ url_for('informasi_gambar', id=i.id) }}" alt="{{ i.judul }}" style="max-width:100%;border-radius:14px;margin:8px 0 16px">
+  {% endif %}
+  <div style="white-space:pre-line;line-height:1.8">{{ i.isi }}</div>
+  <br>
+  <a class="btn gray" href="{{ url_for('beranda') }}#informasi">← Kembali ke Beranda</a>
+    {% if session.uid %}<a class="btn" href="{{ url_for('informasi_ubah', id=i.id) }}">Ubah</a>{% endif %}
+</div>
+{% endblock %}
